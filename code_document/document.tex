@@ -1,0 +1,156 @@
+\documentclass{article}
+\author{Zhihao Chen}
+\title{Code Documentation}
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Configure listings for Python
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green},
+    stringstyle=\color{red},
+    breaklines=true,
+    showstringspaces=false,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny
+}
+
+\begin{document}
+\maketitle
+
+\section{Propositions}
+In Explanatory Coherence (Thagard, 1989), propositions are considered as fundamental units of the theory. 
+Propositions are either a hypothesis or an evidence, and various relations and be formed between them, and these relations determine their coherence.
+We follow this idea and build the object Proposition as follows:
+
+\begin{lstlisting}[language=Python, numbers=left, stepnumber=1, caption=Proposition Class, numbersep=8pt]
+class Proposition:
+    def __init__(self, name, description):
+    self.name = name
+    self.description = description
+    # Create unique representation mapping (name + index)
+    self.element_map = {}
+    self.reverse_element_map = {}
+    for i, element in enumerate(self.description):
+        unique_name = f"{self.name}{i+1}"
+        self.element_map[element] = unique_name
+        self.reverse_element_map[unique_name] = element
+    
+    self.power_set = [subset for i in range(len(self.description) + 1) for subset in itertools.combinations(self.description, r=i)]
+\end{lstlisting}
+
+\noindent
+It is important to note the the Proposition class is not a single proposition, but should be a set of propositions
+\\\\
+Here, the class is initialized with a name and a list of string description of the propositions.
+The name is arbitrary and is used to determining the unique representation of the propositions.
+The description is a list of strings, where each corresponds to a proposition.
+\\\\
+The class will create a unique mapping between the description and the name, and the reverse mapping between the name and the description.
+For example, if we have name "H" and description ["Earth is flat", "Earth is round"]. 
+The first when will be represented as "H1" and the second will be represented as "H2".
+\\\\
+The attribute power\_set is a list of all possible subsets of the description. This is important because multiple propositions in might be involved together in a relation.
+If we only have the set of propositions, we cannot show which propositions are involved together in a relation.
+\\\\
+A function get\_combination\_index in the class is used to get the index of a combination of propositions in the power set.
+This is handy when we want to build the relation matrix, just just selecting the proposition(s) are are involved in a relation.
+\begin{lstlisting}[language=Python, numbers=left, stepnumber=1, caption=get\_combination\_index Function, numbersep=8pt]
+    def get_combination_index(self, combination_str):
+    """
+    Takes input like "(E1, E3)" and returns the index of this combination in the power set.
+    """
+    # Remove parentheses and split by comma
+    combination_str = combination_str.strip("()")
+    if not combination_str:  # Empty set case "()"
+        element_names = []
+    else:
+        element_names = [name.strip() for name in combination_str.split(",")]
+    
+    try:
+        original_elements = [self.reverse_element_map[name] for name in element_names]
+        original_elements_tuple = tuple(sorted(original_elements, key=self.description.index))
+        
+        return self.power_set.index(original_elements_tuple)
+    except (KeyError, ValueError) as e:
+        raise ValueError(f"Invalid combination string: {combination_str}. Error: {e}")
+\end{lstlisting}
+\noindent
+This works are the comment in it indicates.\\\\
+There are other helper functions that are not shown here, they are just important for the operation of the class and should have external calls.
+\section{Relations}
+Three kinds of relations are presented in the original paper (Thagard, 1989). \\
+1. Explanation \\
+2. Contradiction \\
+3. Analogy \\
+To say that a proposition $P$ explains  a proposition $Q$, $P$ coheres with $Q$. \\
+To say that $P$ contradicts $Q$, $P$ incoheres with $Q$. \\
+Analogy is not included in our model, as we believe it is not a fundamental relation. 
+\\\\
+To reflect contradiction and explanation, we build the object Relation as follows:
+\begin{lstlisting}[language=Python, numbers=left, stepnumber=1, caption=Relation Class, numbersep=8pt]
+class Relation:
+    def __init__(self, name, domain, codomain, relations):
+        self.name = name
+        self.domain = domain
+        self.codomain = codomain
+        self.relations = relations
+        self.non_zero_rows = set([self.domain.get_combination_index(relation[0]) for relation in relations])
+        self.non_zero_cols = set([self.codomain.get_combination_index(relation[1]) for relation in relations])
+    def relation_matrix(self):
+        # Return a matrix of size |domain.power_set| x |codomain.description| where each entry is 0 or 1. A 1 indicates the relation holds between the two elements.
+        matrix = [[0 for _ in range(len(self.codomain.description))] for _ in range(len(self.domain.power_set))]
+        for relation in self.relations:
+           matrix[self.domain.get_combination_index(relation[0])][self.codomain.get_combination_index(relation[1]) - 1] = 1
+        return matrix
+\end{lstlisting}
+
+
+When initializing, we will pass in the the domain and codomain of the relation, both of which are instances of the proposition class.
+We also pass in a list of tuples, where each tuple represents a relation between a domain element and a codomain element.
+The type of relation is entered as a string, it should be either "Explanation" or "Contradiction", it doesn't matter that much as long as it is consistent,
+since explantion and contradiction have the same domain and codomain.
+
+The two attributes non\_zero\_rows and non\_zero\_cols are just for storing which hypotheses and evidences are involved in the relation. 
+\\\\
+There is also an option to view the relation as a matrix, which will be returned when the function relation\_matrix is called.
+
+\section{Coherence Score}
+\begin{lstlisting}[language=Python, numbers=left, stepnumber=1, caption=Coherence Score Function, numbersep=8pt]
+    def getScore(relation1):
+    matrix1 = np.array(relation1.relation_matrix(), dtype=float)
+    score =  np.sum(matrix1, axis = 1)
+    
+    #distribute normalize score to each cohypothesis
+    for i in relation1.non_zero_rows:
+        number_of_cohypotheses = len(relation1.domain.power_set[i])
+        if number_of_cohypotheses > 1:
+            for j in relation1.domain.power_set[i]:
+                abbreviation = relation1.domain.element_map[j]
+                score[relation1.domain.get_combination_index(abbreviation)] += float(score[i] / number_of_cohypotheses)
+
+
+    score = score[1:len(relation1.domain.description) + 1]
+    score = np.sum(score) / len(score)
+    score *= len(relation1.non_zero_cols) / len(relation1.codomain.description)
+    #score **= len(relation1.non_zero_cols) / len(relation1.codomain.description)
+
+    return score
+\end{lstlisting}
+\noindent
+Thagard evaluated the "goodness" of propositions based on two main factors:\\
+1. Explanation Depth: The less propositions needed in an explanation, the better. \\
+2. Explanation Breadth: The more propostions an explanation explains, the better. \\
+From this, we derive our calculation of the coherence score. 
+For every element in the domain, its score is the amount of evidences it explains. This reflects the explanation depth.
+Elements with multiple propositions (i.e. a combination of propositions) will have their scores divided equally among the single propositions they contain. A joint explanation by $k$ propositions therefore gives each of them $1/k$ of the credit, and adding a premise to an explanation does not increase its total credit.
+We end up with a score for each single proposition in the domain.
+We then sum up the scores and divide by the number of propositions in the domain. This reflects the explanation breadth.
+
+
+
+
+\end{document}

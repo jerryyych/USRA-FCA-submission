@@ -1,0 +1,7 @@
+Six archived inputs match the repository bytes.
+All eight reference lattices and their cover edges match independent enumeration.
+R memberships and extent entropy agree for seven aligned cases.
+The toy-good R array mismatch and its reported size and extent entropy were reproduced.
+The sixteen saved notebook values agree with the unchanged R script at displayed precision.
+The manuscript matrices match the raw combustion CSVs.
+The clean notebook rerun preserved all cell sources and reproduced all sixteen saved values.

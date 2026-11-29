@@ -1,0 +1,26 @@
+// <Lattice object of 3 atoms 6 concepts 2 coatoms at 0x23404740a50>
+digraph Lattice {
+	node [label="" shape=circle style=filled width=.25]
+	edge [dir=none labeldistance=1.5 minlen=2]
+	c0
+	c1
+	c1 -> c1 [color=transparent headlabel=E1 labelangle=270]
+	c1 -> c1 [color=transparent labelangle=90 taillabel=PH2]
+	c1 -> c0
+	c2
+	c2 -> c2 [color=transparent headlabel=E2 labelangle=270]
+	c2 -> c2 [color=transparent labelangle=90 taillabel=PH4]
+	c2 -> c0
+	c3
+	c3 -> c3 [color=transparent headlabel=E5 labelangle=270]
+	c3 -> c3 [color=transparent labelangle=90 taillabel="PH5 PH6"]
+	c3 -> c0
+	c4
+	c4 -> c4 [color=transparent labelangle=90 taillabel="PH1 PH3"]
+	c4 -> c1
+	c4 -> c2
+	c5
+	c5 -> c5 [color=transparent headlabel="E3 E4 E6 E7 E8" labelangle=270]
+	c5 -> c3
+	c5 -> c4
+}

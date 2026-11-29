@@ -1,0 +1,212 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    citecolor=green,
+}
+
+% Setup biblatex
+\usepackage[
+    backend=biber,
+    style=numeric,  % Use numeric style to match the [1] format
+    sorting=none    % Do not sort, display in order of appearance
+]{biblatex}
+\addbibresource{reference.bib} % The name of your .bib file
+
+\title{Explanatory Coherence: Theory and Frameworks}
+\author{Zhihao Chen}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section*{Introduction: Thagard's Theory}
+
+Paul Thagard's theory of explanatory coherence (1989) proposes that acceptance of hypotheses depends on
+how well they "hang together" with other propositions (evidence, background beliefs, or other hypotheses)
+\cite{thagard1989}. In this view, propositions are connected by explanatory relations: one proposition may explain
+another, they may jointly explain a third, or they may be analogous in their explanatory roles \cite{thagard1989}.
+Roughly, a hypothesis is accepted "if it coheres
+better overall" with the available data and alternative hypotheses than its competitors \cite{thagard1989}. In this way,
+explanatory coherence formalizes the informal idea of "inference to the best explanation" by treating
+hypotheses and evidence as a network of mutually supporting or conflicting propositions.
+
+\section{Linear Logic}
+
+Linear logic is a modern refinement of classical logic introduced by Jean-Yves Girard (1987) that treats
+propositions not as freely copyable truths but as resources \cite{sep-linear-logic}. In plain terms, each statement (formula) in
+linear logic can be used exactly once, unless special "of-course" operators allow reuse.
+Thus linear logic
+forbids the usual rule that one can arbitrarily duplicate or discard assumptions ("no weakening or
+contraction"), making each assumption a limited resource \cite{sep-linear-logic}. For example, if "A" is a linear proposition,
+you cannot use A twice in a proof without having two copies of A in your premises.
+This models situations
+like inventory or memory, where resources are not infinite.
+
+Think of each proposition (especially pieces of evidence or assumptions) as a limited "explanatory resource."
+In explanatory coherence, after using a hypothesis to explain some evidence, it might be no longer able to explain other evidence
+even if those evidences are not directly contradictory.
+Under this view,
+adopting a hypothesis "uses up" some explanatory power.
+
+\subsubsection*{Critique}
+It stil looks questionable whether the situation mentioned above should be considered in the perspective of limited resourses. 
+It looks more like the issue with the propositions itself, which will be mentioned later.
+\section{Adjunction in Category Theory}
+
+In category theory, an adjunction is a pair of functors $F:\mathcal{C}\rightarrow\mathcal{D}$ and $G:\mathcal{D}\rightarrow\mathcal{C}$ that are, informally,
+"best approximations" of inverse processes.
+More concretely, F is left adjoint to G (written $F \dashv G$) if for
+every object C in $\mathcal{C}$ and D in $\mathcal{D}$, there is a natural correspondence (bijection) 
+$$Hom_{\mathcal{D}}(F(C),D)\cong Hom_{\mathcal{C}}(C,G(D))$$
+Intuitively, this says that applying F and then a morphism to D is equivalent to directly
+morphing C into $G(D)$.
+As one commentator notes, "an adjoint functor is a way of giving the most
+efficient solution to some optimization problem via a method which is formulaic" \cite{mathoverflow-adjoints}. Classic examples
+include the "free" and "forgetful" functors in algebra, or the floor and ceiling functions as adjoints between
+integers and reals.
+
+Imagine one category whose objects are evidence or phenomena and another
+whose objects are hypotheses or explanations.
+A functor F from evidence to hypotheses might assign to
+each piece of evidence the "best" explanation (or hypothesis) for it, while a functor G from hypotheses to
+evidence might assign to each hypothesis the phenomena it predicts.
+An adjointness $F \dashv G$ would mean F
+and G align optimally: giving F an evidence set yields a hypothesis, and giving G that hypothesis recovers
+the evidence in a systematic way.
+Metaphorically, F could be seen as "generating an explanation from data"
+and G as "deriving the phenomena from the explanation," with adjointness ensuring no wasted or
+superfluous information between them.
+More loosely, one might say each functor is a "formulaic best
+answer" to the other's question: "Given evidence X, what's the most straightforward explanation?"
+versus
+"Given hypothesis H, what evidence does it account for?"
+This kind of pairing resonates with explanatory
+coherence in that it connects evidence and hypotheses in a principled way.
+
+\subsubsection*{Critique}
+It captures a notion of optimal pairing between functors, but the idea of explanatory coherence
+is about evaluating which hypothesis is best given a web of relationships among many propositions,
+not about inverting one process exactly.
+An adjunction alone would not encode contradictions, analogies, or
+weights of coherence.
+It also assumes clear categories of evidence and hypotheses with a strict math
+structure, where we still mainly treat propositions as a whole.
+As a model for explanation, it may serve as a loose metaphor for "best-fit processes," but it lacks
+the built-in mechanisms for penalizing contradictory hypotheses or rewarding breadth of explanation.
+
+Adjunction can suggest a formal symmetry, but on its own it does not provide a direct account of how
+explanatory coherence is computed or assessed. Not to mention that symmetry may not be a great component we want to include. \cite{mathoverflow-adjoints}.
+
+\section{Category of Relations}
+
+The category $\text{Rel}$ is a simple categorical framework in which objects are sets and morphisms are relations
+between sets.
+Concretely, given sets X and Y, a relation $R:X\rightarrow Y$ is just a subset $R\subseteq X\times Y$.
+Composition of relations works by chaining: if $R\subseteq X\times Y$ and $S\subseteq Y\times Z$, then the composite $S\circ R\subseteq X\times Z$ contains $(x, z)$ whenever there exists $y$ such that $xRy$ and $ySz$.
+The identity relation on X is
+the diagonal $\{(x,x):x\in X\}$.
+
+In explanatory coherence, any "coherence" or "explanation" links between propositions can be viewed as
+relations.
+For example, we might treat the set of all propositions (or all hypotheses) as an object, and define
+a relation $C\subseteq P\times P$ where $(P,Q)\in C$ if and only if proposition P coheres with Q. By Thagard's account, P
+and Q cohere precisely when one explains the other, or they jointly explain something, or they stand in a
+suitable analogy \cite{thagard1989}. This "cohere" relation is symmetric (if P coheres with Q then Q coheres with P)
+\cite{thagard1989} and reflexive (every proposition cohere with itself by the symmetric definition).
+In $\text{Rel}$ terms, coherence
+is a symmetric relation $C:P\rightarrow P$.
+We can also imagine a relation $E\subseteq H\times F$ where $hEf$ means
+"hypothesis h explains fact $f$". Chaining relations would then capture indirect explanatory links: if h
+explains f and f explains $h'$ (if that made sense), the composite relates h to $h'$.
+
+Using the categorical framework of $\text{Rel}$ highlights that explanatory coherence is fundamentally about
+relations, not functions.
+We gain that composition in $\text{Rel}$ lets us combine explanatory links, and identity
+captures trivial coherence.
+It also fits with Thagard's idea that coherence of a system of propositions derives
+from all its pairwise relations: in $\text{Rel}$, global coherence could correspond to taking cliques or closures of the
+relation.
+Moreover, because $\text{Rel}$ is well-studied, one can borrow its mathematical properties (e.g. it is a
+compact closed category) to see how explanation relations might compose or tensor.
+
+\subsubsection*{Critique}
+$\text{Rel}$ allows arbitrary transitivity through composition: if P coheres with
+Q and Q coheres with R, then in the relational sense P coheres-with R (via Q).
+But Thagard explicitly
+notes that coherence is not transitive in general \cite{thagard1989}. For example, two pairs of propositions might each be
+coherent (via different explanations) without the first of one pair cohering with either member of the other
+pair.
+The category $\text{Rel}$ would artificially introduce these extra links, overestimating coherence.
+Also, $\text{Rel}$
+treats coherence as a static relation but does not encode the strength or acceptability of coherence.
+
+\section{Coherence Spaces}
+
+A coherence space is a mathematical structure from linear logic semantics introduced
+by Girard.
+Intuitively, it is like an undirected graph whose vertices (called tokens) represent elementary
+pieces of information, together with a coherence relation that is reflexive and symmetric \cite{wiki-coherent-space}. Formally, a
+coherence space A consists of a set of tokens A and a reflexive symmetric relation $\sim$ on them, where
+$a\sim b$ indicates that tokens a and b are compatible.
+One then considers cliques of this graph: a set of tokens
+all mutually coherent is a clique (every pair in it is related by $\sim$).
+The collection of all such cliques (closed
+under taking subsets) forms A.
+
+The key idea is that coherence spaces formalize the notion of pieces of information fitting together without
+conflict.
+In the context of explanatory coherence, we can think of tokens as individual propositions or
+observation units, and the coherence relation as Thagard's "cohere" relation \cite{wiki-coherent-space, thagard1989}. Then a clique
+represents a set of propositions that are all pairwise coherent (no contradictions, each is part of some joint
+explanation structure).
+Thus an explanatory theory corresponds to a clique (a coherent set) in the space.
+The graph view makes clear that coherence is symmetric and reflexive, just as Thagard requires.
+Furthermore, coherence spaces allow clique composition: one can combine cliques using tensor-like
+operations in linear logic, analogous to merging explanations from independent evidence.
+This structure relates to explanatory coherence in that it explicitly captures the network of pairwise
+coherence constraints.
+Each coherence space is the "web" of propositions, and selecting a clique is like
+selecting an internally consistent explanatory system.
+It aligns with the idea (Principle 7) that the overall
+coherence of a system derives from pairwise coherence: each clique is by definition pairwise coherent.
+In
+fact, Thagard's ECHO system effectively searches for a high-activation clique in a weighted coherence graph.
+
+\subsubsection*{Critique}
+Coherence spaces impose additional formal conditions (down-closure, binary completeness) that
+have no obvious counterpart in explanatory coherence.
+It also does not capture the difference between non-related propositions and contradictory propositions.
+\section{Propositions in Explanatory Coherence}
+
+What exactly are "propositions" in this theory? In logic and philosophy, a proposition is generally a
+declarative content that can be true or false.
+Thagard uses "propositions" loosely to mean any informational
+claim-this can be a factual observation or a theoretical hypothesis.
+
+In ordinary deductive logic, propositions are structureless truth-bearers. In explanatory coherence, they
+carry more context: they are nodes in an explanatory graph.
+The meaning of a proposition can be complex (it might itself
+contain many subclaims), but the coherence model abstracts that away: each proposition is an indivisible
+"black box" with certain explanatory links to others.
+In this sense, "proposition" in explanatory coherence
+differs from, say, an atomic formula in formal logic;
+it is a place-holder for any unit of belief or claim.
+
+\subsubsection*{Critique}
+Treating everything as generic propositions simplifies the picture but obscures distinctions.
+Propositions are the fundamental units of explanatory coherence, but its semantic is arbitrarily defined. 
+It is perhaps needed to standardize the definition of propositions before formalizing the whole framework of explanatory coherence.
+
+% Print the bibliography
+\printbibliography
+
+\end{document}

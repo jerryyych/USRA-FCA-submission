@@ -1,0 +1,9 @@
+"context","scope","rows","attributes","incidences","density","evidence_covered","evidence_rows","all_rows_covered","fcaR_size","legacy_attribute_entropy_bits","legacy_extent_entropy_bits","r_storage_dimensions","extent_dimensions","intent_dimensions","membership_arrays_aligned"
+"oxygen","full",8,6,19,0.395833333333333,8,8,8,11,7.40490992381182,2.9410875375944,"6x8","8x11","6x11",TRUE
+"phlogiston","full",8,6,8,0.166666666666667,3,8,3,6,2.91829583405449,1.70043971814109,"6x8","8x6","6x6",TRUE
+"peyer_guilt","full",25,8,14,0.07,11,17,14,10,7.60990220479435,1.80468711120144,"8x25","25x10","8x10",TRUE
+"peyer_guilt","shared_evidence",17,8,11,0.0808823529411765,11,17,11,10,5.97920887519556,2.03996676844133,"8x17","17x10","8x10",TRUE
+"peyer_innocence","full",26,9,15,0.0641025641025641,14,17,15,11,7.54887502163469,2.06569053696365,"9x26","26x11","9x11",TRUE
+"peyer_innocence","shared_evidence",17,9,14,0.0915032679738562,14,17,14,11,7.04561668685904,2.36575257479271,"9x17","17x11","9x11",TRUE
+"toy_good","full",10,1,10,1,10,10,10,10,0,3.32192809488736,"1x10","1x10","1x1",FALSE
+"toy_bad","full",10,10,10,0.1,10,10,10,12,4.68995593589281,2.66096404744368,"10x10","10x12","10x12",TRUE

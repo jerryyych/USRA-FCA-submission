@@ -1,0 +1,45 @@
+// <Lattice object of 4 atoms 11 concepts 2 coatoms at 0x2340470d2b0>
+digraph Lattice {
+	node [label="" shape=circle style=filled width=.25]
+	edge [dir=none labeldistance=1.5 minlen=2]
+	c0
+	c1
+	c1 -> c1 [color=transparent headlabel=E1 labelangle=270]
+	c1 -> c1 [color=transparent labelangle=90 taillabel=OH2]
+	c1 -> c0
+	c2
+	c2 -> c2 [color=transparent headlabel=E5 labelangle=270]
+	c2 -> c0
+	c3
+	c3 -> c3 [color=transparent headlabel=E6 labelangle=270]
+	c3 -> c0
+	c4
+	c4 -> c4 [color=transparent headlabel="E2 E4" labelangle=270]
+	c4 -> c0
+	c5
+	c5 -> c5 [color=transparent headlabel=E8 labelangle=270]
+	c5 -> c5 [color=transparent labelangle=90 taillabel=OH6]
+	c5 -> c2
+	c6
+	c6 -> c6 [color=transparent headlabel=E7 labelangle=270]
+	c6 -> c6 [color=transparent labelangle=90 taillabel=OH5]
+	c6 -> c3
+	c7
+	c7 -> c7 [color=transparent labelangle=90 taillabel=OH4]
+	c7 -> c3
+	c7 -> c4
+	c8
+	c8 -> c8 [color=transparent headlabel=E3 labelangle=270]
+	c8 -> c8 [color=transparent labelangle=90 taillabel=OH3]
+	c8 -> c1
+	c8 -> c4
+	c9
+	c9 -> c9 [color=transparent labelangle=90 taillabel=OH1]
+	c9 -> c2
+	c9 -> c6
+	c9 -> c7
+	c9 -> c8
+	c10
+	c10 -> c5
+	c10 -> c9
+}

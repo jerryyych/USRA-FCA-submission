@@ -1,0 +1,7 @@
+context,file,bytes,sha256,rows,attributes,row_ids,column_ids,case_source
+oxygen,FCA_OH.csv,107,a486acc6f15ba140ad696d174244654461fb0fe7cae0cb8d72ebca8339d4d1a1,8,6,E1 E2 E3 E4 E5 E6 E7 E8,OH1 OH2 OH3 OH4 OH5 OH6,"Thagard (1989), stored project encoding"
+phlogiston,FCA_PH.csv,107,427043167f75ef26a40ef1904af05bbb3efcb73cb922096ceeb44090175ee6f9,8,6,E1 E2 E3 E4 E5 E6 E7 E8,PH1 PH2 PH3 PH4 PH5 PH6,"Thagard (1989), stored project encoding"
+peyer_guilt,FCA_guilty.csv,428,a05d0b8661c643d50f758d7c4150aa9a3c7f8403eaf77d5b008e1664614fe831,25,8,E1 E2 E3 E4 E5 E6 E7 E8 E9 E10 E11 E12 E13 E14 E15 E16 E17 G1 G2 G3 G4 G5 G6 G7 G8,G1 G2 G3 G4 G5 G6 G7 G8,"Thagard (1989), stored project encoding"
+peyer_innocence,FCA_innocent.csv,497,105920de44d5bc2ecb104b1e3bab9e6c21f926bad88b57f44d77255fdd92ed5c,26,9,E1 E2 E3 E4 E5 E6 E7 E8 E9 E10 E11 E12 E13 E14 E15 E16 E17 I1 I2 I3 I4 I5 I6 I7 I8 I9,I1 I2 I3 I4 I5 I6 I7 I8 I9,"Thagard (1989), stored project encoding"
+toy_good,FCA_toy_good.csv,33,52942f51e0f3bd9ac3fcf4f41833fe57a4f465fa0b2989d23b62818d9511e854,10,1,E1 E2 E3 E4 E5 E6 E7 E8 E9 E10,G1,Toy example
+toy_bad,FCA_toy_bad.csv,213,cfdad7055c512fa941ee4cab2c5c2d9df6ba915199685d1866d03005cdc30899,10,10,E1 E2 E3 E4 E5 E6 E7 E8 E9 E10,B1 B2 B3 B4 B5 B6 B7 B8 B9 B10,Toy example

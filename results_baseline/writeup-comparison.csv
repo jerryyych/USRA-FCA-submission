@@ -1,0 +1,17 @@
+context,scope,metric,saved_notebook,native_r,rerun_notebook,reference,saved_agrees_with_reference_at_display_precision
+oxygen,full,Lattice size,11,11,11,11,True
+oxygen,full,Context density,0.40,0.395833333333333,0.40,0.3958333333333333,True
+oxygen,full,Attribute Entropy,7.40,7.40490992381182,7.40,4.664119138242423,False
+oxygen,full,Context Extent Entropy,2.94,2.9410875375944,2.94,2.941087537594401,True
+phlogiston,full,Lattice size,6,6,6,6,True
+phlogiston,full,Context density,0.17,0.166666666666667,0.17,0.16666666666666666,True
+phlogiston,full,Attribute Entropy,2.92,2.91829583405449,2.92,3.796814021716651,False
+phlogiston,full,Context Extent Entropy,1.70,1.70043971814109,1.70,1.7004397181410922,True
+peyer_guilt,full,Lattice size,10,10,10,10,True
+peyer_guilt,full,Context density,0.07,0.07,0.07,0.07,True
+peyer_guilt,full,Attribute Entropy,7.61,7.60990220479435,7.61,2.551496134137034,False
+peyer_guilt,full,Context Extent Entropy,1.80,1.80468711120144,1.80,1.8046871112014444,True
+peyer_innocence,full,Lattice size,11,11,11,11,True
+peyer_innocence,full,Context density,0.06,0.0641025641025641,0.06,0.0641025641025641,True
+peyer_innocence,full,Attribute Entropy,7.55,7.54887502163469,7.55,3.0216947118014357,False
+peyer_innocence,full,Context Extent Entropy,2.07,2.06569053696365,2.07,2.065690536963648,True

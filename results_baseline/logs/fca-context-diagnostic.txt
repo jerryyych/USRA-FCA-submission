@@ -1,0 +1,8 @@
+Command: Rscript --vanilla codes/test_fca.r
+Exit code: 0
+
+[1] "Success with I parameter!"
+FormalContext with 2 objects and 2 attributes.
+    A1  A2  
+ O1  X      
+ O2  X   X  

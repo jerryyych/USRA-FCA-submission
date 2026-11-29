@@ -1,0 +1,28 @@
+# See docs at: https://mystmd.org/guide/frontmatter
+version: 1
+project:
+  id: 2386239f-fef0-482c-bdd4-04d0ed1daf1a
+  title: Formal Concept Analysis and Explanatory Coherence
+  description: Writeup for Fall 2025 USRA project
+  keywords: 
+    - Formal Concept Analysis
+    - FCA
+    - Explanatory Coherence
+    - USRA
+  authors: 
+    - name: Zhihao Chen
+    - name: Britt Anderson
+    - name: Nathan Haydon
+  # github:
+  # To autogenerate a Table of Contents, run "jupyter book init --write-toc"
+  exports:
+    - format: pdf
+      template: plain_latex
+      articles: fca.ipynb
+  bibliography: 
+    - reference.bib
+site:
+  template: book-theme
+  # options:
+  #   favicon: favicon.ico
+  #   logo: site_logo.png

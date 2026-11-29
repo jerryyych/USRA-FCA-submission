@@ -1,0 +1,9 @@
+context,encoding,file,rows,attributes,incidences,density,evidence_rows,evidence_covered,concepts
+oxygen,stored,FCA_OH.csv,8,6,19,0.395833,8,8,11
+oxygen,source_derived,FCA_OH_table2.csv,8,6,17,0.354167,8,7,10
+phlogiston,stored,FCA_PH.csv,8,6,8,0.166667,8,3,6
+phlogiston,source_derived,FCA_PH_table2.csv,8,6,8,0.166667,8,3,6
+peyer_guilt,stored,FCA_guilty.csv,25,8,14,0.070000,17,11,10
+peyer_guilt,source_derived,FCA_guilty_table8.csv,25,8,14,0.070000,17,11,10
+peyer_innocence,stored,FCA_innocent.csv,26,9,15,0.064103,17,14,11
+peyer_innocence,source_derived,FCA_innocent_table8.csv,26,9,15,0.064103,17,14,11

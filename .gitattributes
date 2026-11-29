@@ -1,0 +1,4 @@
+# Preserve raw CSV bytes and keep generated data and checksums in LF format.
+data/raw/*.csv -text
+data/raw/SHA256SUMS text eol=lf
+data/processed/*.csv text eol=lf

@@ -1,0 +1,119 @@
+{
+  "explanation": {
+    "matrix_rows": 4096,
+    "matrix_columns": 8,
+    "matrix_ones": 10,
+    "score": 2.0833333333333335,
+    "nonzero_columns_as_stored_one_based": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "full": {
+      "heading_tokens": [],
+      "printed_rows": 4096,
+      "printed_ones": 0,
+      "error": null
+    },
+    "nonzero": {
+      "heading_tokens": [],
+      "printed_rows": 0,
+      "printed_ones": 0,
+      "error": "IndexError: list index out of range"
+    }
+  },
+  "contradiction": {
+    "matrix_rows": 4096,
+    "matrix_columns": 12,
+    "matrix_ones": 2,
+    "score": 0.027777777777777776,
+    "nonzero_columns_as_stored_one_based": [
+      9,
+      12
+    ],
+    "full": {
+      "heading_tokens": [],
+      "printed_rows": 4096,
+      "printed_ones": 0,
+      "error": null
+    },
+    "nonzero": {
+      "heading_tokens": [],
+      "printed_rows": 0,
+      "printed_ones": 0,
+      "error": "IndexError: list index out of range"
+    }
+  },
+  "empty": {
+    "matrix_rows": 4,
+    "matrix_columns": 2,
+    "matrix_ones": 0,
+    "score": 0.0,
+    "nonzero_columns_as_stored_one_based": [],
+    "full": {
+      "heading_tokens": [],
+      "printed_rows": 4,
+      "printed_ones": 0,
+      "error": null
+    },
+    "nonzero": {
+      "heading_tokens": null,
+      "printed_rows": 0,
+      "printed_ones": 0,
+      "error": "ValueError: max() iterable argument is empty"
+    }
+  },
+  "score_probes": {
+    "singleton_H1_to_E1": 0.25,
+    "joint_H1_H2_to_E1": 0.5
+  },
+  "target_probes": {
+    "empty_target_matrix_row": [
+      0,
+      1
+    ],
+    "multiple_target_constructed": true,
+    "multiple_target_error": "IndexError: list assignment index out of range"
+  },
+  "signed_conflict_full": {
+    "printed_lines": 24,
+    "overlapping_pair_output": "(({'H1', 'H2'}, 'E1'), 1)",
+    "error": null
+  },
+  "signed_conflict_nonzero": {
+    "printed_lines": 1,
+    "overlapping_pair_output": "(({'H1', 'H2'}, 'E1'), 1)",
+    "error": null
+  },
+  "signed_builtin_nonzero": {
+    "labels": 20,
+    "candidate_pairs": 20971520,
+    "printed_lines": 12,
+    "error": null
+  },
+  "stored_vs_relation_list_combustion": [
+    {
+      "context": "OH",
+      "row": "E2",
+      "stored_only": "OH1 OH3 OH4",
+      "relation_list_only": ""
+    },
+    {
+      "context": "OH",
+      "row": "E5",
+      "stored_only": "OH6",
+      "relation_list_only": "OH5"
+    },
+    {
+      "context": "OH",
+      "row": "E8",
+      "stored_only": "",
+      "relation_list_only": "OH1"
+    }
+  ]
+}

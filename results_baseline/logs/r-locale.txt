@@ -1,0 +1,54 @@
+LC_ALL=C
+command=['Rscript', '--vanilla', '-e', "print(sapply(list.files('data/raw',full.names=TRUE),function(p) class(read.csv(p,header=FALSE)[[1]])))"]
+exit=0
+      data/raw/FCA_OH.csv       data/raw/FCA_PH.csv   data/raw/FCA_guilty.csv 
+              "character"               "character"               "character" 
+data/raw/FCA_innocent.csv  data/raw/FCA_toy_bad.csv data/raw/FCA_toy_good.csv 
+              "character"               "character"               "character" 
+
+LC_ALL=C
+command=['Rscript', '--vanilla', 'codes/fca.r']
+exit=1
+Loading required package: Rgraphviz
+Loading required package: graph
+Loading required package: BiocGenerics
+Loading required package: generics
+
+Attaching package: 'generics'
+
+The following objects are masked from 'package:base':
+
+    as.difftime, as.factor, as.ordered, intersect, is.element, setdiff,
+    setequal, union
+
+
+Attaching package: 'BiocGenerics'
+
+The following objects are masked from 'package:stats':
+
+    IQR, mad, sd, var, xtabs
+
+The following object is masked from 'package:utils':
+
+    data
+
+The following objects are masked from 'package:base':
+
+    Filter, Find, Map, Position, Reduce, anyDuplicated, aperm, append,
+    as.data.frame, basename, cbind, colnames, dirname, do.call,
+    duplicated, eval, evalq, get, grep, grepl, is.unsorted, lapply,
+    mapply, match, mget, order, paste, pmax, pmax.int, pmin, pmin.int,
+    rank, rbind, rownames, sapply, saveRDS, scale, sequence, table,
+    tapply, transform, unique, unsplit, which.max, which.min
+
+Loading required package: grid
+Error: This formal context is many-valued, and this operation needs it to be binary or fuzzy.
+Execution halted
+
+LC_ALL=English_United States.utf8
+command=['Rscript', '--vanilla', '-e', "print(sapply(list.files('data/raw',full.names=TRUE),function(p) class(read.csv(p,header=FALSE)[[1]])))"]
+exit=0
+  data/raw/FCA_guilty.csv data/raw/FCA_innocent.csv       data/raw/FCA_OH.csv 
+                "integer"                 "integer"                 "integer" 
+      data/raw/FCA_PH.csv  data/raw/FCA_toy_bad.csv data/raw/FCA_toy_good.csv 
+                "integer"                 "integer"                 "integer" 

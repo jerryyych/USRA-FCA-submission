@@ -1,0 +1,184 @@
+\documentclass[12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{url}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\IfFileExists{../reorganize.py}
+    {\graphicspath{{figures/}{../results/figures/fca/}}}
+    {\graphicspath{{../../../results/figures/fca/}{../../../FCA_paper/figures/}}}
+
+\usepackage[
+backend=biber,
+style=alphabetic,
+sorting=ynt
+]{biblatex}
+\addbibresource{reference.bib}
+
+\title{Formal Concept Analysis and Explanatory Coherence}
+\author{Zhihao Chen} 
+\date{\today}
+
+
+\lstdefinestyle{Rstyle}{
+    language=R,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray!90!black},
+    stringstyle=\color{purple},
+    numberstyle=\tiny\color{gray},
+    numbers=none,
+    breaklines=true,
+    showstringspaces=false,
+    frame=tb, % Add a frame at top and bottom
+    framesep=3mm,
+    framerule=1pt,
+    backgroundcolor=\color{black!5} % Light gray background
+}
+\lstset{style=Rstyle}
+
+\begin{document}
+
+\maketitle
+
+Formal Concept Analysis (FCA) is a mathematical framework for structuring data in terms of objects and attributes.\cite{RJ-2022-014} 
+In FCA, a formal context is defined as a triple $(G,M,I)$ where $G$ is a set of objects, $M$ is a set of attributes, 
+and $I \subseteq G \times M$ indicates which object has which attribute. In the simplest (binary) case, $I(g,m)=1$ means object $g$ possesses attribute $m$, and $I(g,m)=0$ means it does not.
+
+A formal concept is a maximal pair $(A,B)$ where $A \subseteq G$ (an extent) and $B \subseteq M$ (an intent) such that $A$ is exactly the set of all objects sharing all attributes in $B$, 
+and $B$ is exactly the set of all attributes shared by all objects in $A$\cite{RJ-2022-014}. 
+Intuitively, a concept is a "maximal rectangle" in the context table: all objects in $A$ have every attribute in $B$, and no object outside $A$ has all of $B$.
+
+The set of all concepts of a context, ordered by inclusion of extents (equivalently inverse inclusion of intents), 
+forms a complete concept lattice\cite{RJ-2022-014}. In this lattice, $(A_1, B_1) \le (A_2, B_2)$ if and only if $A_1 \subseteq A_2$ (so $B_2 \subseteq B_1$), giving a hierarchical organization of concepts. 
+
+Explanatory Coherence is a theory proposed by Paul Thagard in 1989\cite{thagard1989explanatory}. It suggests that propositions' acceptability depends on how well they cohere with other propositions.
+Where explnation is a way of establishing coherence.
+
+The framework of FCA shows prominence modeling explanatory coherence. Here, we attempt to put an example drawn from Thagard's original paper and put it into the language of FCA.
+The example has two different accounts of the same evidence, where one account is based on oxygen theory and the other is based on phlogiston theory.
+To analyze this example with FCA, we construct two formal contexts on the same set of objects (the evidence E1-E8) but different attribute sets:
+\begin{itemize}
+    \item \textbf{Oxygen context:} 
+    \item \textbf{Phlogiston context:} same objects $G=\{\text{E1},\dots,\text{E8}\}$; attributes $M=\{\mathrm{PH}1,\dots,\mathrm{PH}6\}$ (the phlogiston-theory hypotheses). Similarly, $I(E_i, \mathrm{PH}j)=1$ if hypothesis PH$j$ is invoked in explaining $E_i$ according to Thagard. 
+\end{itemize}
+
+These contexts can be created and analyzed in R using the \texttt{fcaR} package. For example, one might write:
+
+\begin{lstlisting}
+    library(fcaR)
+    library(ggplot2)
+    library(remotes)
+    objects <- paste0("E", 1:8)
+    attrs_O <- paste0("OH", 1:6)
+    attrs_P <- paste0("PH", 1:6)
+    
+    I_O <- matrix(c(
+      # OH1 OH2 OH3 OH4 OH5 OH6
+         1,  1,  1,  0,  0,  0,  # E1 explained by OH1,2,3
+         1,  0,  1,  1,  0,  0,  # E2 by OH1,OH3,OH4
+         1,  0,  1,  0,  0,  0,  # E3 by OH1,OH3
+         1,  0,  1,  1,  0,  0,  # E4 by OH1,OH3,OH4
+         1,  0,  0,  0,  0,  1,  # E5 by OH1,OH6
+         1,  0,  0,  1,  1,  0,  # E6 by OH1,OH4,OH5
+         1,  0,  0,  0,  1,  0,  # E7 by OH1,OH5
+         0,  0,  0,  0,  0,  1   # E8 by OH6
+    ), nrow=8, byrow=TRUE)
+    
+    I_P <- matrix(c(
+      # PH1 PH2 PH3 PH4 PH5 PH6
+         1,   1,   1,   0,   0,   0,   # E1 by PH1,PH2,PH3
+         1,   0,   1,   1,   0,   0,   # E2 by PH1,PH3,PH4
+         0,   0,   0,   0,   0,   0,   # E3 none
+         0,   0,   0,   0,   0,   0,   # E4 none
+         0,   0,   0,   0,   1,   1,   # E5 by PH5,PH6
+         0,   0,   0,   0,   0,   0,   # E6 none
+         0,   0,   0,   0,   0,   0,   # E7 none
+         0,   0,   0,   0,   0,   0    # E8 none
+    ), nrow=8, byrow=TRUE)
+    
+    rownames(I_O) <- objects
+    colnames(I_O) <- attrs_O
+    rownames(I_P) <- objects
+    colnames(I_P) <- attrs_P
+    
+    context_O <- FormalContext$new(I_O)
+    context_P <- FormalContext$new(I_P)
+    
+    context_O$find_concepts()
+    context_P$find_concepts()
+    
+    concepts_O <- context_O$concepts
+    concepts_P <- context_P$concepts
+\end{lstlisting}
+
+From then on, we can use the \texttt{concepts\_O} and \texttt{concepts\_P} to analyze the lattice of the combustion and phlogiston contexts respectively, and visualize them (Figure 1 and Figure 2).
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{OH_Lattice.pdf}
+    \caption{Lattice of the combustion context}
+\end{figure}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{PH_Lattice.pdf}
+    \caption{Lattice of the phlogiston context}
+\end{figure}
+
+\section*{Concept Lattice Results and Analysis}
+
+For the oxygen-based context, the FCA computation yields a relatively rich concept lattice. In fact, one finds 11 formal concepts in total. These include the trivial bottom concept (extent = all objects, intent = $\emptyset$), and the top concept (extent = $\emptyset$, intent = \{OH1,OH2,...,OH6\}), plus intermediate concepts clustering evidence by shared hypotheses. Notably:
+\begin{itemize}
+    \item A concept of extent \{E1\} has intent \{OH1,OH2,OH3\} (since only E1 has exactly those three attributes)\textsuperscript{9}.
+    \item A concept of extent \{E5,E8\} has intent \{OH6\} (both E5 and E8 share OH6 and nothing else).
+    \item A concept of extent \{E4,E2\} has intent \{OH1,OH3,OH4\} (E2 and E4 share exactly OH1,OH3,OH4).
+    \item A concept of extent \{E6, E7\} has intent \{OH1,OH5\}.
+    \item One finds also concepts with larger extents, e.g. the set \{E1,E5, E7, E3,E4,E6,E2\} has intent \{OH1\} (since OH1 is the only attribute common to those seven evidences), and the full extent \{E1...E8\} has the empty intent (no attribute is shared by all evidences).
+\end{itemize}
+
+For the phlogiston-based context, the concept lattice is much smaller: only 6 concepts. The evidence splits into a few disjoint clusters:
+\begin{itemize}
+    \item Extent \{E1\} with intent \{PH1, PH2, PH3\} (E1 has exactly those attributes),
+    \item \{E2\} with \{PH1, PH3,PH4\},
+    \item \{E5\} with \{PH5,PH6\},
+    \item \{E1,E2\} with \{PH1, PH3\} (since E1 and E2 share PH1 and PH3),
+    \item and the trivial bottom (\{all E\}, intent $\emptyset$) and top ($\emptyset$, \{PH1...PH6\}).
+\end{itemize}
+No other nontrivial combinations appear because most evidence items had no phlogiston attributes and hence do not form mixed clusters.
+
+%These results reflect the explanatory structure of the two theories. The oxygen lattice is richer and more interconnected: many concepts cover overlapping evidence sets, reflecting that multiple evidences are coherently explained together by shared oxygen hypotheses. The phlogiston lattice is sparse and fragmented: evidence is grouped into only a couple of clusters (E1/E2 together, E5 alone), and many evidences stand isolated.
+
+%From the standpoint of Thagard's theory, this matches the intuition that the oxygen theory has greater explanatory coherence with the evidence. In oxygen's lattice, there is a concept linking E2 and E4 (both explained by OH1,OH3,OH4) and another linking E6 and E7 (OH1,OH5), and even a broad concept linking 7 of the evidences via OH1 - this indicates that OH1 plays a central explanatory role across many evidences. By contrast, the phlogiston lattice only clusters E1 and E2 (through PH1, PH3) and separates E5 entirely. In Thagard's terms, the oxygen hypotheses "cohere" with each other across multiple evidences, whereas the phlogiston hypotheses fail to jointly explain most data\textsuperscript{5 9}.
+
+
+\section*{Metrics for Evaluating Lattice Coherence}
+
+Some candidate algorithms/metrics for lattice evaluation include:
+\begin{itemize}
+    \item \textbf{Lattice size (\# of concepts):} Simply count of concepts. A larger lattice can encode more nuanced relationships between objects and attributes, but may also imply complexity. Which is not ideal in the context of explanatory coherence.
+    \item \textbf{Context density:} Proportion of 1's in the context matrix. More dense contexts yield larger, more interconnected lattices.
+    \item \textbf{Attribute entropy:} Attributes that are either very common or very rare provide less information (low entropy), while attributes that split the objects into roughly equal groups provide the most information (high entropy).
+    \item \textbf{Concept extent entropy:} This measures the complexity of concept lattices.
+%    \item \textbf{Number of join-irreducibles (or meet-irreducibles):} Counts of minimal generators of the lattice. More irreducibles mean more independent axes of explanation.
+    \item \textbf{Lattice height/width:} The length of longest chain (height) or maximum size of an antichain (width). These relate to the layering and branching of explanations.
+\end{itemize}
+
+In the OH vs PH example, we find OH showing an advantage in all metrics. It has a larger and denser lattice, higher entropy by both measures,  and a bigger height/width value.
+
+
+A metric that reflects overall integration of evidence, such as concept lattice size and entropy is the most ideal for the purpose of evaluating explanatory coherence.
+Larger size of the lattice indicates more objects being explained.
+Higher entropy of concept extent indicates that evidence is being explained in many different overlapping ways, this can be good, or bad. It could mean that hypotheses are cohesive and are working together
+Or it could mean that the same evidence is being explained in different ways.
+In the opposite way, higher attribute entropy indicates that the hypotheses are well laid out and each has their unique role, which is ideal for explanatory coherence.
+
+I argue that the final goodness metric shoul be a combination of the lattice size and the entropy of the attribute.
+
+
+
+\end{document}

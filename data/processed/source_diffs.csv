@@ -1,0 +1,12 @@
+context,row_id,column_id,column_source_id,stored,source_derived,note
+oxygen,E2,OH1,OH1,1,0,
+oxygen,E2,OH3,OH3,1,0,
+oxygen,E2,OH4,OH4,1,0,
+oxygen,E5,OH5,OH5,0,1,
+oxygen,E5,OH6,OH6,1,0,
+oxygen,E8,OH1,OH1,0,1,
+peyer_guilt,G1,G1,G1,1,0,
+peyer_guilt,G2,G1,G1,0,1,
+peyer_innocence,E14,I1,I1,0,1,
+peyer_innocence,E15,I1,I1,1,0,
+peyer_innocence,E14,,E15,,,omitted premise
